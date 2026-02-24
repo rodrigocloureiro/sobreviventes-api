@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: sobreviventesApi
+
+  datasource:
+    url: jdbc:h2:mem:apocalipse;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  h2:
+    console:
+      path: /h2-console
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+
+    open-in-view: false
+    # adia a execução dos scripts SQL até depois que o Hibernate/JPA terminar de criar as tabelas
+    defer-datasource-initialization: true
+
+  # Define quando o Spring deve executar o scripts SQL
+  sql:
+    init:
+      mode: always # Sempre executa os scripts, independente do banco
+      # mode: embedded # Executa scripts apenas para bancos em memória
+      # mode: never # Nunca executa scripts automaticamente
